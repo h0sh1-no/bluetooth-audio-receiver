@@ -1,0 +1,13 @@
+# 运行时依赖（仅 Windows）。GUI 使用标准库 tkinter。
+# 系统托盘常驻需要 pystray + Pillow；缺失时程序退化为普通关闭。
+pystray>=0.19
+Pillow>=10
+winrt-runtime>=3.2,<4
+winrt-Windows.Media.Audio>=3.2,<4
+winrt-Windows.Devices.Enumeration>=3.2,<4
+winrt-Windows.Foundation>=3.2,<4
+winrt-Windows.Foundation.Collections>=3.2,<4
+winrt-Windows.Devices.Bluetooth>=3.2,<4
+# 音量调节（系统默认输出设备总音量/静音）+ 输出格式只读显示；comtypes/psutil 由 pycaw 引入。
+pycaw>=20230407
+comtypes>=1.2

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bt-audio-receiver"
+version = "1.1.0"
+description = "让 Windows 电脑作为蓝牙 A2DP 接收端，播放手机串流的媒体声音（带 GUI）"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "h0sh1-no" }]
+dependencies = [
+    "pystray>=0.19",
+    "Pillow>=10",
+    "winrt-runtime>=3.2,<4 ; sys_platform == 'win32'",
+    "winrt-Windows.Media.Audio>=3.2,<4 ; sys_platform == 'win32'",
+    "winrt-Windows.Devices.Enumeration>=3.2,<4 ; sys_platform == 'win32'",
+    "winrt-Windows.Foundation>=3.2,<4 ; sys_platform == 'win32'",
+    "winrt-Windows.Foundation.Collections>=3.2,<4 ; sys_platform == 'win32'",
+    "winrt-Windows.Devices.Bluetooth>=3.2,<4 ; sys_platform == 'win32'",
+    "pycaw>=20230407 ; sys_platform == 'win32'",
+    "comtypes>=1.2 ; sys_platform == 'win32'",
+]
+
+[project.urls]
+Homepage = "https://github.com/h0sh1-no/bluetooth-audio-receiver"
+Repository = "https://github.com/h0sh1-no/bluetooth-audio-receiver"
+Issues = "https://github.com/h0sh1-no/bluetooth-audio-receiver/issues"
+
+[project.gui-scripts]
+bt-audio-receiver = "bt_audio_receiver.gui:main"
+
+[tool.setuptools]
+packages = ["bt_audio_receiver"]
+
+[tool.setuptools.package-data]
+bt_audio_receiver = ["locales/*.json"]

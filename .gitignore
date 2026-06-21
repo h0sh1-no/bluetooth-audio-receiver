@@ -1,0 +1,64 @@
+# ---------------------------------------------------------------------------
+# Python (bt_audio_receiver/)
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+
+# Test / lint caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Packaging / build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# PyInstaller: keep the checked-in *.spec, drop generated build output.
+# (build/ is already ignored above.)
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# ---------------------------------------------------------------------------
+# Windows
+# ---------------------------------------------------------------------------
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Editors / IDEs
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---------------------------------------------------------------------------
+# Local config / secrets
+# ---------------------------------------------------------------------------
+*.local
+.env
+.env.local
+settings.local.json
+
+# ---------------------------------------------------------------------------
+# Icon-generation helper scripts (not part of the published app)
+# ---------------------------------------------------------------------------
+assets/make_icon.py
+assets/make_icons.py
+
+# ---------------------------------------------------------------------------
+# Keep these tracked
+# ---------------------------------------------------------------------------
+!assets/
