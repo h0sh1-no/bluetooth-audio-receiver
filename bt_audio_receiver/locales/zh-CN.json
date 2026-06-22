@@ -25,6 +25,7 @@
 
   "btn.connect": "连接并接收",
   "btn.disconnect": "断开",
+  "btn.refresh": "刷新列表",
   "btn.bluetooth_settings": "打开蓝牙设置",
   "btn.clear_log": "清空",
   "btn.settings": "设置",
@@ -74,6 +75,9 @@
   "receiver.device_removed": "设备已移除：{name}",
   "receiver.no_devices_hint": "未发现可用设备。请先在 Windows 蓝牙设置中与手机完成配对，并保持手机蓝牙开启。",
   "receiver.scan_done": "首轮扫描完成，共 {count} 台设备。",
+  "receiver.refreshing": "正在刷新设备列表…",
+  "receiver.refresh_done": "刷新完成，共 {count} 台设备。",
+  "receiver.refresh_failed": "刷新设备列表失败：{exc_type}: {exc}",
   "receiver.not_started": "接收器尚未启动，无法连接。",
   "receiver.connect_stopped": "已停止连接。",
   "receiver.connecting": "正在连接 {name}…",

@@ -19,6 +19,8 @@ build/
 dist/
 *.egg-info/
 .eggs/
+# Built binaries: rebuild from source via build_exe.ps1 / the .spec, don't track.
+*.exe
 
 # PyInstaller: keep the checked-in *.spec, drop generated build output.
 # (build/ is already ignored above.)

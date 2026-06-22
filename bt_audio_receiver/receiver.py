@@ -104,6 +104,7 @@ class BluetoothAudioReceiver:
         self._conn: _ConnContext | None = None
         self._conn_state = ConnState.IDLE
         self._connect_task: asyncio.Task[None] | None = None
+        self._refresh_task: asyncio.Task[None] | None = None
 
     # ------------------------------------------------------------------ 属性
     @property
@@ -252,6 +253,14 @@ class BluetoothAudioReceiver:
             return
         loop.call_soon_threadsafe(self._start_disconnect)
 
+    def refresh(self) -> None:
+        """手动重新枚举设备，把软件启动后才连上的手机补进列表。线程安全。"""
+        loop = self._loop
+        if loop is None or not self.is_running:
+            self._log(t("receiver.not_started"))
+            return
+        loop.call_soon_threadsafe(self._start_refresh)
+
     def _start_connect(self, device_id: str) -> None:
         loop = self._loop
         if loop is None:
@@ -277,6 +286,36 @@ class BluetoothAudioReceiver:
         if task is not None and not task.done():
             task.cancel()
         self._connect_task = None
+
+    def _start_refresh(self) -> None:
+        loop = self._loop
+        if loop is None:
+            return
+        # 已有刷新在进行就不重复枚举（重复点击/与上次未完成的刷新叠加）。
+        if self._refresh_task is not None and not self._refresh_task.done():
+            return
+        self._refresh_task = loop.create_task(self._do_refresh())
+
+    async def _do_refresh(self) -> None:
+        self._log(t("receiver.refreshing"))
+        try:
+            found = await self._backend.list_devices()
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:  # noqa: BLE001 - 枚举失败只提示，不影响后台监听
+            self._log(t("receiver.refresh_failed", exc_type=type(exc).__name__, exc=exc))
+            return
+
+        new_devices = {d.id: d for d in found}
+        # 保留当前已连接设备：即便瞬时枚举没带上它，也不能把正在接收的行从列表抹掉。
+        conn = self._conn
+        if conn is not None and conn.handle is not None and conn.device.id not in new_devices:
+            new_devices[conn.device.id] = conn.device
+        with self._lock:
+            self._devices = new_devices
+            count = len(new_devices)
+        self._emit_devices()
+        self._log(t("receiver.refresh_done", count=count) if count else t("receiver.no_devices_hint"))
 
     async def _do_connect(self, device_id: str) -> None:
         with self._lock:

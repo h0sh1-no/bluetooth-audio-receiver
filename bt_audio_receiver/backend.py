@@ -69,6 +69,8 @@ class Backend(Protocol):
         on_enum_completed: EnumDoneCb,
     ) -> WatcherHandle: ...
 
+    async def list_devices(self) -> list[DiscoveredDevice]: ...
+
     async def open_connection(
         self, device_id: str, timeout: float, on_state: StateChangedCb | None
     ) -> OpenOutcome: ...
@@ -140,6 +142,17 @@ class WinRTBackend:
             watcher.add_enumeration_completed(_enum_done),
         ]
         return _WinRTWatcherHandle(watcher, tokens, handlers)
+
+    async def list_devices(self) -> list[DiscoveredDevice]:
+        """一次性枚举当前所有可作为音频源的已配对蓝牙设备。
+
+        DeviceWatcher 只在创建那一刻起监听增删；软件启动后才连上的手机有时
+        不会触发 Added。手动刷新时用 ``FindAllAsync`` 重新做一次完整枚举，
+        把这类"漏网"的设备补进来。
+        """
+        selector = winrt_api.get_audio_selector()
+        collection = await winrt_api.find_audio_devices(selector)
+        return [DiscoveredDevice(id=info.id, name=info.name or info.id) for info in collection]
 
     async def open_connection(
         self, device_id: str, timeout: float, on_state: StateChangedCb | None = None

@@ -346,6 +346,9 @@ class App(tk.Tk):
         self._btn_disconnect = ttk.Button(actions, text=t("btn.disconnect"), command=self._on_disconnect,
                                           state=tk.DISABLED)
         self._btn_disconnect.pack(side=tk.LEFT, padx=(8, 0))
+        # 刷新设备列表：补回软件启动后才连上、未被监听器捕获的手机。
+        self._btn_refresh = ttk.Button(actions, text=t("btn.refresh"), command=self._on_refresh)
+        self._btn_refresh.pack(side=tk.RIGHT)
 
         # 日志（常驻显示）
         log_head = ttk.Frame(body)
@@ -567,6 +570,8 @@ class App(tk.Tk):
             self._btn_connect.config(text=t("btn.connect"))
         if hasattr(self, "_btn_disconnect"):
             self._btn_disconnect.config(text=t("btn.disconnect"))
+        if hasattr(self, "_btn_refresh"):
+            self._btn_refresh.config(text=t("btn.refresh"))
         if hasattr(self, "_btn_bt_settings"):
             self._btn_bt_settings.config(text=t("btn.bluetooth_settings"))
         if hasattr(self, "_btn_settings"):
@@ -879,6 +884,14 @@ class App(tk.Tk):
         if self._receiver is not None:
             self._user_disconnecting = True
             self._receiver.disconnect()
+
+    def _on_refresh(self) -> None:
+        """手动重扫设备列表：重新枚举后由 DEVICES 事件刷新列表，
+        新出现的设备会在 _auto_evaluate 里获得一次自动连接机会。"""
+        if self._receiver is None:
+            return
+        self._set_status("scan", t("status.scanning"))
+        self._receiver.refresh()
 
     def _open_bt_settings(self) -> None:
         try:

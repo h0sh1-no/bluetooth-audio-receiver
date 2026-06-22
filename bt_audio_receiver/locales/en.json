@@ -25,6 +25,7 @@
 
   "btn.connect": "Connect & receive",
   "btn.disconnect": "Disconnect",
+  "btn.refresh": "Refresh",
   "btn.bluetooth_settings": "Open Bluetooth settings",
   "btn.clear_log": "Clear",
   "btn.settings": "Settings",
@@ -74,6 +75,9 @@
   "receiver.device_removed": "Device removed: {name}",
   "receiver.no_devices_hint": "No devices found. Pair your phone in Windows Bluetooth settings and keep Bluetooth on.",
   "receiver.scan_done": "Initial scan complete. {count} device(s) found.",
+  "receiver.refreshing": "Refreshing device list…",
+  "receiver.refresh_done": "Refresh complete. {count} device(s) found.",
+  "receiver.refresh_failed": "Failed to refresh device list: {exc_type}: {exc}",
   "receiver.not_started": "Receiver is not running. Cannot connect.",
   "receiver.connect_stopped": "Connection stopped.",
   "receiver.connecting": "Connecting to {name}…",
